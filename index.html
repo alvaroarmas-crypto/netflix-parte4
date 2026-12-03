@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Navigation</title>
+    <!-- Estilos de la biblioteca Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+    <!-- Estilos propios (compilados desde styles/style.scss) -->
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN: cada enlace indica a qué sección va (href),
+         cómo se navega (navigation-type) y qué animación se usa (animation-type) -->
+    <nav>
+        <span class="logo">MovieFlix</span>
+        <div class="links">
+            <a href="#search" navigation-type="swiper" animation-type="fade" class="active">Buscar</a>
+            <a href="#details" navigation-type="swiper" animation-type="slide-up">Detalles</a>
+            <a href="#favorites" navigation-type="swiper" animation-type="zoom">Favoritos</a>
+            <a href="#help-modal" navigation-type="modal" animation-type="zoom">Ayuda</a>
+        </div>
+    </nav>
+
+    <!-- SWIPER: cada sección es una diapositiva (swiper-slide) -->
+    <main class="swiper">
+        <div class="swiper-wrapper">
+
+            <section id="search" class="swiper-slide">
+                <div class="section-content">
+                    <h1>Buscar películas</h1>
+                    <div class="search-bar">
+                        <input type="text" id="query" placeholder="Ej: Titanic">
+                        <button class="search-btn">Buscar</button>
+                    </div>
+                    <div id="results">
+                        <p class="hint">Escribe el título de una película y pulsa «Buscar» o la tecla Enter.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="details" class="swiper-slide">
+                <div class="section-content">
+                    <div id="details-content">
+                        <h1>Detalles</h1>
+                        <p class="hint">Busca una película y pulsa «Detalles» para ver su información.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="favorites" class="swiper-slide">
+                <div class="section-content">
+                    <h1>Mis favoritos</h1>
+                    <p class="hint">Arrastra las películas para cambiar su orden o suéltalas en la papelera para eliminarlas.</p>
+                    <ul id="fav-list"></ul>
+                    <div id="trash" class="trash swiper-no-swiping">🗑 Suelta aquí para eliminar</div>
+                </div>
+            </section>
+
+        </div>
+        <div class="swiper-pagination"></div>
+    </main>
+
+    <!-- VENTANAS MODALES -->
+    <div id="help-modal" class="modal">
+        <div class="modal-box">
+            <h2>¿Cómo funciona?</h2>
+            <p>Desliza a izquierda o derecha (o usa el menú) para cambiar de sección.</p>
+            <p>En «Buscar» encuentra películas y añádelas a favoritos con el corazón.</p>
+            <p>En «Favoritos» arrástralas para ordenarlas o suéltalas en la papelera.</p>
+            <button class="modal-close" data-modal="help-modal">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="message-modal" class="modal">
+        <div class="modal-box">
+            <p id="message-text"></p>
+            <button class="modal-close" data-modal="message-modal">Aceptar</button>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal">
+        <div class="modal-box">
+            <p id="confirm-text"></p>
+            <button id="confirm-yes">Eliminar</button>
+            <button class="modal-close" data-modal="confirm-modal">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Bibliotecas: siempre antes que nuestros scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>
+
+    <!-- Nuestros scripts -->
+    <script src="./config.js"></script>
+    <script src="./app/Navigation.js"></script>
+    <script src="./app/Movies.js"></script>
+    <script src="./app/DragDrop.js"></script>
+</body>
+</html>
